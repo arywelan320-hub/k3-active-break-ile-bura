@@ -4,7 +4,7 @@ CREATE TABLE IF NOT EXISTS users (
   id TEXT PRIMARY KEY,
   username TEXT NOT NULL UNIQUE,
   display_name TEXT NOT NULL,
-  role TEXT NOT NULL CHECK(role IN ('writer','program','editor','admin')),
+  role TEXT NOT NULL CHECK(role IN ('writer','program','editor','admin','complaint_public','complaint_staff','oversight')),
   password_salt TEXT NOT NULL,
   password_hash TEXT NOT NULL,
   active INTEGER NOT NULL DEFAULT 1,
@@ -61,3 +61,23 @@ CREATE TABLE IF NOT EXISTS audit_log (
   record_id TEXT NOT NULL,
   happened_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
+-- Dua kanal pengaduan privat; tidak memiliki endpoint untuk pembacaan publik.
+CREATE TABLE IF NOT EXISTS complaints (
+ id TEXT PRIMARY KEY,
+ ticket TEXT NOT NULL UNIQUE,
+ kind TEXT NOT NULL CHECK(kind IN ('public','staff')),
+ category TEXT NOT NULL,
+ village TEXT,
+ place TEXT,
+ incident_date TEXT,
+ description TEXT NOT NULL,
+ anonymous_requested INTEGER NOT NULL DEFAULT 1,
+ reporter_name TEXT,
+ reporter_contact TEXT,
+ routing TEXT NOT NULL CHECK(routing IN ('public','staff','oversight')),
+ status TEXT NOT NULL DEFAULT 'diterima' CHECK(status IN ('diterima','ditinjau','ditindaklanjuti','selesai','ditutup')),
+ created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_complaints_inbox ON complaints(routing,created_at DESC);
