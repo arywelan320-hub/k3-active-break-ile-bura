@@ -131,3 +131,38 @@ body{background:#f6faff;color:var(--ink)}.site-header{background:#fff;box-shadow
 .visual-services .photo-compact-card .compact-card-action{font-size:12.5px}
 @media(max-width:1100px){.visual-services .visual-poster-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:810px}}
 @media(max-width:560px){.visual-services .visual-poster-grid{grid-template-columns:1fr;max-width:430px;gap:15px}.visual-services .photo-compact-card{min-height:0}.visual-services .compact-card-media{height:175px}}
+
+/* Penataan utama: profil di kartu pertama, ukuran menu lebih proporsional */
+.visual-services{padding:28px 0 35px}
+.visual-services .visual-services-heading{margin-bottom:16px}
+.visual-services .visual-poster-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;max-width:1110px}
+.visual-services .photo-compact-card{min-height:245px;border-radius:14px;box-shadow:0 5px 16px rgba(16,89,147,.08)}
+.visual-services .compact-card-media{height:116px}
+.visual-services .compact-service-copy{padding:11px 13px 13px;gap:5px}
+.visual-services .compact-service-copy strong{font-size:14px;line-height:1.3}
+.visual-services .compact-service-copy small{font-size:11px;line-height:1.45}
+.visual-services .photo-compact-card .compact-card-action{font-size:11.5px;padding-top:6px}
+@media(max-width:1130px){
+ .visual-services .visual-poster-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px;gap:13px}
+ .visual-services .photo-compact-card{min-height:240px}
+ .visual-services .compact-card-media{height:116px}
+}
+@media(max-width:760px){
+ .visual-services .visual-poster-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:640px;gap:12px}
+ .visual-services .photo-compact-card{min-height:225px}
+ .visual-services .compact-card-media{height:108px}
+ .visual-services .compact-service-copy{padding:11px 12px 12px}
+}
+@media(max-width:560px){
+ .visual-services .visual-poster-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:430px;gap:10px}
+ .visual-services .photo-compact-card{min-height:211px;border-radius:12px}
+ .visual-services .compact-card-media{height:94px}
+ .visual-services .compact-service-copy{padding:9px 10px 11px;gap:5px}
+ .visual-services .compact-service-copy strong{font-size:13px}
+ .visual-services .compact-service-copy small{font-size:10.5px;line-height:1.38}
+ .visual-services .photo-compact-card .compact-card-action{font-size:10.8px}
+}
+@media(max-width:345px){
+ .visual-services .visual-poster-grid{grid-template-columns:1fr;max-width:280px}
+ .visual-services .compact-card-media{height:120px}
+}
