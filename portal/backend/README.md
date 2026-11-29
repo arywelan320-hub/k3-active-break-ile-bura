@@ -43,3 +43,13 @@ wrangler deploy
 - Ini adalah fondasi API. UI menulis dan login belum dihubungkan secara daring.
 - Tambahkan rate limiting, uji otorisasi, pencatatan keamanan, rotasi token, pemulihan akun, prosedur hapus data, dan pemeriksaan media sebelum penggunaan produksi.
 - Penyimpanan hasil Tanya Kesehatan dan data medis pribadi **sengaja tidak disediakan**. Memerlukan desain pengamanan/consent tersendiri.
+
+
+## Modul pengaduan masyarakat dan pegawai (belum aktif menerima data)
+- Formulir masyarakat: desa, kategori, uraian keluhan, identitas opsional. Untuk menerima sungguhan, diperlukan Turnstile pada frontend, secret `TURNSTILE_SECRET` di Cloudflare Worker, akun penerima, dan pengujian keamanan.
+- Formulir internal: memerlukan login pegawai melalui `/api/auth/login` dan JWT yang diverifikasi di server. Pengaduan tidak menyimpan ID pembuat, tetapi login/log teknis tetap dapat memungkinkan identifikasi. Jangan menjanjikan anonim absolut.
+- `POST /api/complaints/public` memvalidasi Turnstile server-side. `POST /api/complaints/staff` mewajibkan autentikasi. `GET /api/complaints/inbox` memisahkan peran complaint_public, complaint_staff dan oversight. Kategori sensitif ke pengawasan, tidak terlihat oleh admin biasa.
+- `POST /api/complaints/:id/status` memperbarui status berdasarkan hak akses. Hanya petugas berwenang boleh melihat isi laporan.
+- Jangan letakkan laporan di Google Sheets publik, grup WhatsApp, atau K3 Active Break.
+- Sebelum produksi: tetapkan penerima resmi dan jalur independen, kebijakan retensi dan penghapusan data, pembatasan laju permintaan, autentikasi dengan rate limit, audit log, dan persetujuan instansi. Perlu migrasi khusus jika skema D1 lama sudah digunakan karena CHECK pada roles tidak dapat diubah langsung.
+- Nilai `window.PORTAL_COMPLAINTS_CONFIG` pada frontend sengaja kosong sampai backend tersertifikasi dan siap. Jangan mengisi nomor WhatsApp maupun endpoint asal-asalan.
