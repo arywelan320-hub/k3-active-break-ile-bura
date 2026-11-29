@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#145f50">
+  <meta name="theme-color" content="#0c65b2">
   <meta name="description" content="Pratinjau Portal UPTD Puskesmas Ile Bura: informasi layanan, Cek Kesehatan Gratis, berita, informasi kesehatan, dan inovasi." >
   <meta property="og:title" content="Portal UPTD Puskesmas Ile Bura">
   <meta property="og:description" content="Informasi kesehatan dan layanan masyarakat Kecamatan Ile Bura">
@@ -11,12 +11,13 @@
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css?v=beranda-2">
+  <link rel="stylesheet" href="theme-blue.css?v=3">
   <script defer src="data.js?v=1"></script>
-  <script defer src="app.js?v=beranda-2"></script>
+  <script defer src="app.js?v=3"></script>
 </head>
 <body>
   <a class="skip" href="#main-content">Lewati ke isi</a>
-  <div class="preview-strip"><span class="preview-pulse"></span> VERSI PRATINJAU · PORTAL BELUM DITETAPKAN SEBAGAI KANAL RESMI</div>
+  <div class="preview-strip"><span class="preview-pulse"></span> VERSI PENGEMBANGAN · BELUM MENJADI KANAL RESMI INSTANSI</div>
   <header class="site-header">
     <div class="wide header-grid">
       <a class="masthead-logo logo-regency" href="#/beranda" aria-label="Ke beranda Puskesmas Ile Bura">
@@ -30,6 +31,7 @@
       <a class="masthead-logo logo-health" href="#/beranda" aria-label="Logo Puskesmas dan kembali ke beranda">
         <img src="assets/logo-puskesmas.png" alt="Logo Puskesmas" width="88" height="88">
       </a>
+      <button type="button" class="menu-trigger menu-trigger-mobile" data-menu-toggle aria-controls="site-drawer" aria-expanded="false" aria-label="Buka menu lainnya"><span class="menu-dots" aria-hidden="true">⋮</span></button>
     </div>
     <div class="nav-ribbon"><div class="wide nav-ribbon-inner">
       <nav id="desktop-nav" class="nav" aria-label="Navigasi utama">
@@ -37,11 +39,32 @@
         <a href="#/profil" data-nav="profil">Profil</a>
         <a href="#/layanan" data-nav="layanan">Layanan</a>
         <a href="#/ckg" data-nav="ckg">CKG</a>
-        <a href="#/berita" data-nav="berita">Berita & Kegiatan</a>
+        <a href="#/berita" data-nav="berita">Berita & Kegiatan</a><a href="#/galeri" data-nav="galeri">Galeri</a>
       </nav>
-      <a class="header-employee" href="#/pegawai"><span>Ruang Pegawai</span><svg class="i" aria-hidden="true"><use href="#ico-arrow"/></svg></a>
+      <button type="button" class="menu-trigger menu-trigger-desktop" data-menu-toggle aria-controls="site-drawer" aria-expanded="false" aria-label="Buka menu lainnya"><span class="menu-dots" aria-hidden="true">⋮</span><span>Menu lainnya</span></button>
     </div></div>
   </header>
+<div class="menu-shade" id="menu-shade" hidden></div>
+  <aside class="site-drawer" id="site-drawer" role="dialog" aria-modal="true" aria-label="Menu lainnya" aria-hidden="true" inert>
+    <div class="drawer-top"><div><span class="drawer-eyebrow">JELAJAHI PORTAL</span><strong>Menu lainnya</strong><small>UPTD Puskesmas Ile Bura</small></div><button type="button" class="drawer-close" id="menu-close" aria-label="Tutup menu">×</button></div>
+    <nav class="drawer-links" aria-label="Menu portal">
+      <span class="drawer-group">Untuk masyarakat</span>
+      <a href="#/layanan">Layanan berdasarkan klaster <span>›</span></a>
+      <a href="#/jkn">Informasi JKN / KIS <span>›</span></a>
+      <a href="#/cek">Cek Kesehatan Anda <span>›</span></a>
+      <a href="#/tanya">Tanya Kesehatan <span>›</span></a>
+      <a href="#/suara">Survei & pengaduan <span>›</span></a>
+      <span class="drawer-group">Informasi Puskesmas</span>
+      <a href="#/profil">Profil dan sejarah <span>›</span></a>
+      <a href="#/ckg">Cek Kesehatan Gratis <span>›</span></a>
+      <a href="#/berita">Berita & kegiatan <span>›</span></a>
+      <a href="#/galeri">Galeri foto <span>›</span></a>
+      <span class="drawer-group">Khusus pegawai</span>
+      <a href="#/pegawai">Ruang Pegawai & K3 Active Break <span>›</span></a>
+      <a href="#/aspirasi">Aspirasi internal pegawai <span>›</span></a>
+    </nav>
+    <p class="drawer-note">Portal tahap pengembangan. Fitur yang belum terhubung akan diberi penjelasan.</p>
+  </aside>
   <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="ico-arrow" viewBox="0 0 24 24"><path d="m5 12 14 0m-6-6 6 6-6 6"/></symbol>
     <symbol id="ico-heart" viewBox="0 0 24 24"><path d="M20.8 8.4c0 5.4-8.8 10.5-8.8 10.5S3.2 13.8 3.2 8.4a4.4 4.4 0 0 1 8.8-.4 4.4 4.4 0 0 1 8.8.4Z"/></symbol>
@@ -61,8 +84,8 @@
   <footer class="footer">
     <div class="wide footer-grid">
       <div><div class="footer-title">UPTD Puskesmas Ile Bura</div><p>Informasi pelayanan dan kegiatan kesehatan masyarakat Kecamatan Ile Bura, Kabupaten Flores Timur, NTT.</p><span class="foot-note">Portal dalam tahap pengembangan. Informasi jadwal dan pejabat wajib diverifikasi sebelum publikasi resmi.</span></div>
-      <div><strong>Jelajahi</strong><a href="#/profil">Profil & sejarah</a><a href="#/layanan">Layanan klaster</a><a href="#/ckg">Cek Kesehatan Gratis</a><a href="#/berita">Informasi kesehatan</a></div>
-      <div><strong>Layanan digital</strong><a href="#/cek">Cek kesehatan mandiri</a><a href="#/tanya">Tanya kesehatan</a><a href="#/pegawai">Ruang pegawai</a><a href="../" target="_blank" rel="noopener">K3 Active Break ↗</a></div>
+      <div><strong>Jelajahi</strong><a href="#/profil">Profil & sejarah</a><a href="#/layanan">Layanan klaster</a><a href="#/ckg">Cek Kesehatan Gratis</a><a href="#/berita">Informasi kesehatan</a><a href="#/galeri">Galeri</a><a href="#/jkn">Informasi JKN/KIS</a></div>
+      <div><strong>Layanan digital</strong><a href="#/cek">Cek kesehatan mandiri</a><a href="#/tanya">Tanya kesehatan</a><a href="#/suara">Survei & pengaduan</a><a href="#/pegawai">Ruang pegawai</a><a href="../" target="_blank" rel="noopener">K3 Active Break ↗</a></div>
     </div>
     <div class="wide copyright"><span>© 2026 · Pratinjau Portal Puskesmas Ile Bura</span><span>Konten medis bersifat edukasi, bukan diagnosis.</span></div>
   </footer>
