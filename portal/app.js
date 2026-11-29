@@ -25,17 +25,21 @@ function home(){return `
 <section class="visual-services" aria-label="Layanan utama Puskesmas"><div class="wide">
 <div class="visual-services-heading"><span class="overline">AKSES CEPAT</span><h2>Temukan layanan yang Anda butuhkan</h2><p>Empat pintu utama untuk informasi dan pelayanan masyarakat Ile Bura.</p></div>
 <div class="visual-services-grid visual-poster-grid">
-<a class="visual-service-card photo-poster-card" href="#/layanan" aria-label="Layanan Kesehatan: Lihat informasi lima klaster dan pelayanan">
-<img class="service-poster-img" src="assets/cards/layanan-kesehatan.webp" alt="Layanan Kesehatan - Lihat informasi lima klaster dan pelayanan" width="780" height="975" loading="lazy" decoding="async">
+<a class="visual-service-card photo-compact-card" href="#/layanan" aria-label="Layanan Kesehatan. Jenis pelayanan, lima klaster, dan alur berobat.">
+  <span class="compact-card-media"><img class="service-poster-img" src="assets/cards/layanan-kesehatan.webp" alt="" width="780" height="975" loading="lazy" decoding="async"></span>
+  <span class="compact-service-copy"><strong>Layanan Kesehatan</strong><small>Jenis pelayanan, lima klaster, dan alur berobat.</small><span class="compact-card-action">Lihat layanan<b aria-hidden="true">→</b></span></span>
 </a>
-<a class="visual-service-card photo-poster-card" href="#/ckg" aria-label="Cek Kesehatan Gratis: Lihat jadwal dan informasi CKG">
-<img class="service-poster-img" src="assets/cards/cek-kesehatan-gratis.webp" alt="Cek Kesehatan Gratis - Lihat jadwal dan informasi CKG" width="780" height="975" loading="lazy" decoding="async">
+<a class="visual-service-card photo-compact-card" href="#/ckg" aria-label="Cek Kesehatan Gratis. Jadwal dan informasi CKG di wilayah Ile Bura.">
+  <span class="compact-card-media"><img class="service-poster-img" src="assets/cards/cek-kesehatan-gratis.webp" alt="" width="780" height="975" loading="lazy" decoding="async"></span>
+  <span class="compact-service-copy"><strong>Cek Kesehatan Gratis</strong><small>Jadwal dan informasi CKG di wilayah Ile Bura.</small><span class="compact-card-action">Informasi CKG<b aria-hidden="true">→</b></span></span>
 </a>
-<a class="visual-service-card photo-poster-card" href="#/jkn" aria-label="JKN dan KIS: Pelajari manfaat dan alur pelayanan JKN">
-<img class="service-poster-img" src="assets/cards/jkn-kis.webp" alt="JKN dan KIS - Pelajari manfaat dan alur pelayanan JKN" width="780" height="975" loading="lazy" decoding="async">
+<a class="visual-service-card photo-compact-card" href="#/jkn" aria-label="JKN / KIS. Panduan manfaat jaminan dan alur pelayanan.">
+  <span class="compact-card-media"><img class="service-poster-img" src="assets/cards/jkn-kis.webp" alt="" width="780" height="975" loading="lazy" decoding="async"></span>
+  <span class="compact-service-copy"><strong>JKN / KIS</strong><small>Panduan manfaat jaminan dan alur pelayanan.</small><span class="compact-card-action">Lihat panduan<b aria-hidden="true">→</b></span></span>
 </a>
-<a class="visual-service-card photo-poster-card" href="#/suara" aria-label="Suara Masyarakat: Lihat survei, saran dan pengaduan">
-<img class="service-poster-img" src="assets/cards/suara-masyarakat.webp" alt="Suara Masyarakat - Lihat survei, saran dan pengaduan" width="780" height="975" loading="lazy" decoding="async">
+<a class="visual-service-card photo-compact-card" href="#/suara" aria-label="Suara Masyarakat. Saran, survei kepuasan, dan pengaduan pelayanan.">
+  <span class="compact-card-media"><img class="service-poster-img" src="assets/cards/suara-masyarakat.webp" alt="" width="780" height="975" loading="lazy" decoding="async"></span>
+  <span class="compact-service-copy"><strong>Suara Masyarakat</strong><small>Saran, survei kepuasan, dan pengaduan pelayanan.</small><span class="compact-card-action">Sampaikan masukan<b aria-hidden="true">→</b></span></span>
 </a>
 </div></div></section>
 <section class="section home-access white"><div class="wide">
