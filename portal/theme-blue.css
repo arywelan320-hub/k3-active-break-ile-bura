@@ -34,3 +34,28 @@ body{background:#f6faff;color:var(--ink)}.site-header{background:#fff;box-shadow
 .home-cluster-list>a{grid-template-columns:64px minmax(0,1fr) 16px;gap:11px}
 .cluster-detail-head .cluster-illustration{width:90px;height:90px}
 }
+
+/* Beranda visual - 4 kartu layanan, foto dan teks tetap terpisah agar aksesibel */
+.portal-hero .hero-inner{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:28px}
+.portal-hero .hero-photo{aspect-ratio:1.44/1;object-fit:cover}
+.portal-hero .hero-copy h1{font-size:clamp(43px,5vw,67px);line-height:1.05}
+.portal-hero .hero-copy .kicker{font-size:12px;font-weight:800}
+.visual-services{background:linear-gradient(180deg,#eef8ff 0%,#fff 100%);padding:43px 0 55px}
+.visual-services-heading{margin-bottom:22px}
+.visual-services-heading h2{font-size:clamp(25px,2.8vw,35px);color:#133e65;margin:7px 0 5px;line-height:1.16}
+.visual-services-heading p{margin:0;color:#577d96;font-size:14px}
+.visual-services-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+.visual-service-card{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid #cfe5f5;border-radius:23px;overflow:hidden;box-shadow:0 14px 30px rgba(19,92,157,.09);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.visual-service-card:hover,.visual-service-card:focus-visible{transform:translateY(-5px);border-color:#73bce9;box-shadow:0 20px 40px rgba(21,99,167,.17)}
+.visual-service-photo{height:182px;overflow:hidden;background:#e5f5ff}
+.visual-service-photo img{width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
+.visual-service-card:hover img{transform:scale(1.035)}
+.visual-service-copy{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:9px;padding:20px 18px 21px}
+.visual-service-copy strong{color:#114c80;font-size:clamp(17px,1.3vw,20px);line-height:1.22;font-weight:850}
+.visual-service-copy small{color:#58758b;line-height:1.5;font-size:12px}
+.visual-service-copy>span{margin-top:auto;padding-top:8px;display:flex;justify-content:space-between;width:100%;align-items:center;color:#086fb4;font-weight:800;font-size:12px}
+.visual-service-copy b{display:grid;place-items:center;border-radius:50%;width:32px;height:32px;background:#e8f5ff;color:#0d72b5;font-size:20px}
+.home-access.section{padding-top:55px}
+@media(max-width:1050px){.visual-services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.visual-service-photo{height:210px}.portal-hero .hero-inner{grid-template-columns:1fr 1.1fr}}
+@media(max-width:700px){.portal-hero .hero-inner{grid-template-columns:1fr;padding-top:30px}.portal-hero .hero-copy h1{font-size:clamp(37px,9vw,52px)}.visual-services{padding:30px 0 40px}.visual-services-grid{gap:12px}.visual-service-photo{height:155px}.visual-service-copy{padding:15px 13px}.visual-service-copy strong{font-size:16px}.visual-service-copy small{font-size:11px}}
+@media(max-width:480px){.visual-services-grid{grid-template-columns:1fr}.visual-service-photo{height:204px}.visual-service-copy strong{font-size:20px}.visual-service-copy small{font-size:13px}}

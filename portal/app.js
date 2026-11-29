@@ -14,20 +14,22 @@ function clusterCard(c){return `<a href="#/klaster/${c.id}" class="service-card"
 function storyCard(s,i){return `<a class="story-card" href="#/artikel/${s.slug}"><div class="story-art ${s.accent==='alt'?'alt':s.accent==='blue'?'blue':''}">${icon(s.icon==='heart'?'heart':s.icon==='book'?'book':'calendar')}</div><div class="story-body"><span class="pill">${esc(s.type)}</span><h3>${esc(s.title)}</h3><p>${esc(s.summary)}</p><div class="story-meta"><span>${esc(s.tag)}</span><span>Baca selengkapnya →</span></div></div></a>`}
 function home(){return `
 <section class="hero portal-hero"><div class="wide hero-inner">
-  <div class="hero-copy"><span class="kicker">Portal informasi & pelayanan kesehatan</span>
-    <h1>Sehat bersama, <em>dekat dengan masyarakat.</em></h1>
-    <p>Selamat datang di UPTD Puskesmas Ile Bura. Temukan layanan kesehatan, kegiatan di tujuh desa, dan informasi Cek Kesehatan Gratis melalui satu portal.</p>
+  <div class="hero-copy"><span class="kicker">Selamat datang di UPTD Puskesmas Ile Bura</span>
+    <h1>Melangkah <em>dengan Pasti.</em></h1>
+    <p>Kami hadir lebih dekat untuk mendampingi kesehatan masyarakat Kecamatan Ile Bura. Temukan informasi pelayanan, kegiatan kesehatan, dan program Cek Kesehatan Gratis di sini.</p>
     <div class="hero-actions">${link('Lihat layanan klaster','layanan')}${link('Berita terbaru','berita','btn-light')}</div>
     <p class="hero-smallprint">UPTD Puskesmas Ile Bura · Kabupaten Flores Timur</p>
   </div>
-  <div class="hero-art portal-hero-art"><img class="hero-photo" src="assets/tim-ile-bura.jpg" alt="Foto bersama pegawai UPTD Puskesmas Ile Bura" loading="eager"><div class="hero-card"><span><strong>Bersama melayani masyarakat</strong><small>UPTD Puskesmas Ile Bura</small></span></div></div>
+  <div class="hero-art portal-hero-art"><img class="hero-photo" src="assets/tim-ile-bura.jpg" alt="Foto bersama pegawai UPTD Puskesmas Ile Bura" loading="eager"><div class="hero-card"><span><strong>Portal Informasi &amp; Pelayanan Kesehatan</strong><small>UPTD Puskesmas Ile Bura</small></span></div></div>
 </div></section>
-<section class="home-quick"><div class="wide quick-row">
-<a href="#/layanan"><strong>Layanan Kesehatan</strong><span>Klaster & alur pelayanan</span></a>
-<a href="#/ckg"><strong>Cek Kesehatan Gratis</strong><span>Info CKG di tujuh desa</span></a>
-<a href="#/jkn"><strong>JKN / KIS</strong><span>Pahami manfaat jaminan</span></a>
-<a href="#/suara"><strong>Suara Masyarakat</strong><span>Survei & pengaduan</span></a>
-</div></section>
+<section class="visual-services" aria-label="Layanan utama Puskesmas"><div class="wide">
+<div class="visual-services-heading"><span class="overline">AKSES CEPAT</span><h2>Temukan layanan yang Anda butuhkan</h2><p>Empat pintu utama untuk informasi dan pelayanan masyarakat Ile Bura.</p></div>
+<div class="visual-services-grid">
+<a class="visual-service-card" href="#/layanan"><div class="visual-service-photo"><img src="assets/cards/layanan.svg" alt="" width="620" height="430" loading="lazy"></div><div class="visual-service-copy"><strong>Layanan Kesehatan</strong><small>Jenis pemeriksaan, lima klaster dan alur pelayanan.</small><span>Lihat layanan <b aria-hidden="true">→</b></span></div></a>
+<a class="visual-service-card" href="#/ckg"><div class="visual-service-photo"><img src="assets/cards/ckg.svg" alt="" width="620" height="430" loading="lazy"></div><div class="visual-service-copy"><strong>Cek Kesehatan Gratis</strong><small>Informasi CKG, jadwal dan kegiatan di desa.</small><span>Informasi CKG <b aria-hidden="true">→</b></span></div></a>
+<a class="visual-service-card" href="#/jkn"><div class="visual-service-photo"><img src="assets/cards/jkn.svg" alt="" width="620" height="430" loading="lazy"></div><div class="visual-service-copy"><strong>JKN / KIS</strong><small>Manfaat kepesertaan dan cara mendapat pelayanan.</small><span>Pelajari JKN <b aria-hidden="true">→</b></span></div></a>
+<a class="visual-service-card" href="#/suara"><div class="visual-service-photo"><img src="assets/cards/suara.svg" alt="" width="620" height="430" loading="lazy"></div><div class="visual-service-copy"><strong>Suara Masyarakat</strong><small>Saran, survei kepuasan dan pengaduan pelayanan.</small><span>Sampaikan masukan <b aria-hidden="true">→</b></span></div></a>
+</div></div></section>
 <section class="section home-access white"><div class="wide">
   ${cardsTitle('Jelajahi Puskesmas','Informasi yang Anda perlukan','Pilih satu bagian untuk melihat informasi lebih lengkap.')}
   <div class="home-photo-grid home-feature-grid">
