@@ -1,5 +1,5 @@
-const CACHE='ile-bura-portal-v4';
-const FILES=['./','./index.html','./styles.css?v=beranda-2','./theme-blue.css?v=4','./data.js?v=1','./app.js?v=4','./assets/icon.svg','./assets/klaster-01.svg','./assets/klaster-02.svg','./assets/klaster-03.svg','./assets/klaster-04.svg','./assets/klaster-05.svg','./assets/tim-ile-bura.jpg','./assets/foto-kegiatan-pegawai.webp','./assets/logo-flores-timur.png','./assets/logo-puskesmas.png'];
+const CACHE='ile-bura-portal-pengaduan-v1';
+const FILES=['./','./index.html','./styles.css?v=beranda-2','./theme-blue.css?v=4','./complaints.css?v=1','./complaints.js?v=1','./data.js?v=1','./app.js?v=pengaduan-1','./assets/icon.svg','./assets/klaster-01.svg','./assets/klaster-02.svg','./assets/klaster-03.svg','./assets/klaster-04.svg','./assets/klaster-05.svg','./assets/tim-ile-bura.jpg','./assets/foto-kegiatan-pegawai.webp','./assets/logo-flores-timur.png','./assets/logo-puskesmas.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;e.respondWith(fetch(e.request).then(r=>{if(r.ok){const clone=r.clone();caches.open(CACHE).then(c=>c.put(e.request,clone))}return r}).catch(()=>caches.match(e.request)))})
