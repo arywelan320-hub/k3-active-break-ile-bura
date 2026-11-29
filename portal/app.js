@@ -13,15 +13,22 @@ function shortcut(name,iconName,desc,to){return `<a class="shortcut" href="#/${t
 function clusterCard(c){return `<a href="#/klaster/${c.id}" class="service-card"><div class="service-card-top"><span class="service-number">KLASTER ${c.number}</span><img class="cluster-illustration" src="assets/klaster-${esc(c.number)}.svg" alt="" loading="lazy" decoding="async" width="88" height="88"></div><h3>${esc(c.name)}</h3><p>${esc(c.short)}</p><div class="end">Lihat layanan ${icon('chevron')}</div></a>`}
 function storyCard(s,i){return `<a class="story-card" href="#/artikel/${s.slug}"><div class="story-art ${s.accent==='alt'?'alt':s.accent==='blue'?'blue':''}">${icon(s.icon==='heart'?'heart':s.icon==='book'?'book':'calendar')}</div><div class="story-body"><span class="pill">${esc(s.type)}</span><h3>${esc(s.title)}</h3><p>${esc(s.summary)}</p><div class="story-meta"><span>${esc(s.tag)}</span><span>Baca selengkapnya →</span></div></div></a>`}
 function home(){return `
-<section class="hero portal-hero"><div class="wide hero-inner">
-  <div class="hero-copy"><span class="kicker">Selamat datang di UPTD Puskesmas Ile Bura</span>
-    <h1>Melangkah <em>dengan Pasti.</em></h1>
-    <p>Kami hadir lebih dekat untuk mendampingi kesehatan masyarakat Kecamatan Ile Bura. Temukan informasi pelayanan, kegiatan kesehatan, dan program Cek Kesehatan Gratis di sini.</p>
-    <div class="hero-actions">${link('Lihat layanan klaster','layanan')}${link('Berita terbaru','berita','btn-light')}</div>
-    <p class="hero-smallprint">UPTD Puskesmas Ile Bura · Kabupaten Flores Timur</p>
+<section class="hero portal-hero portal-building-hero" aria-labelledby="welcome-heading">
+  <div class="wide hero-building-layout">
+    <div class="building-welcome"><span class="kicker">Portal Informasi dan Pelayanan Kesehatan</span>
+      <h1 id="welcome-heading">Selamat Datang di <span>UPTD Puskesmas Ile Bura</span></h1>
+      <p class="welcome-location">Kecamatan Ile Bura · Kabupaten Flores Timur</p>
+    </div>
+    <figure class="building-hero-photo">
+      <img src="assets/gedung-puskesmas-ile-bura.avif" alt="Foto gedung asli UPTD Puskesmas Ile Bura, dengan tiang bendera dan halaman depan" width="1600" height="1204" loading="eager" fetchpriority="high" onerror="this.onerror=null;this.src='assets/tim-ile-bura.jpg'">
+      <figcaption>UPTD Puskesmas Ile Bura, Kecamatan Ile Bura, Kabupaten Flores Timur</figcaption>
+    </figure>
+    <div class="building-hero-message">
+      <h2>Melangkah <em>dengan Pasti</em></h2>
+      <p>Kami hadir lebih dekat untuk mendampingi kesehatan masyarakat Kecamatan Ile Bura melalui pelayanan kesehatan primer, pencegahan penyakit, serta informasi kesehatan yang mudah diakses.</p>
+    </div>
   </div>
-  <div class="hero-art portal-hero-art"><img class="hero-photo" src="assets/tim-ile-bura.jpg" alt="Foto bersama pegawai UPTD Puskesmas Ile Bura" loading="eager"><div class="hero-card"><span><strong>Portal Informasi &amp; Pelayanan Kesehatan</strong><small>UPTD Puskesmas Ile Bura</small></span></div></div>
-</div></section>
+</section>
 <section class="visual-services" aria-label="Layanan utama Puskesmas"><div class="wide">
 <div class="visual-services-heading"><span class="overline">AKSES CEPAT</span><h2>Temukan layanan yang Anda butuhkan</h2><p>Pilih informasi dan layanan yang Anda butuhkan, tanpa menu yang membingungkan.</p></div>
 <div class="visual-services-grid visual-poster-grid">
