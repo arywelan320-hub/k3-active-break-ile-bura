@@ -5,7 +5,8 @@
  * Produksi perlu uji keamanan, rate limiting, persetujuan pengelola, dan akun individual.
  */
 const encoder=new TextEncoder();
-const roles=['writer','program','editor','admin'];
+const staffRoles=['writer','program','editor','admin'];
+const roles=[...staffRoles,'complaint_public','complaint_staff','oversight'];
 const villages=new Set(['Riangbaring','Lewoawang','Lewotobi','Riangrita','Nurabelen','Nobo','Dulipali']);
 function response(data,status=200,headers={}){return new Response(JSON.stringify(data),{status,headers:{'content-type':'application/json;charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff',...headers}})}
 function b64(bytes){let s='';for(const b of new Uint8Array(bytes))s+=String.fromCharCode(b);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
@@ -21,6 +22,40 @@ function safeSlug(s){return String(s||'').toLowerCase().normalize('NFKD').replac
 function validateText(d,key,max=10000,min=0){const s=String(d[key]||'').trim();if(s.length<min||s.length>max)throw new Error('Panjang '+key+' tidak sesuai.');return s}
 function validateCKG(x){const n=['target_count','checked_count','followup_count'].map(k=>x[k]===null||x[k]===undefined||x[k]===''?null:Number(x[k]));if(n.some(v=>v!==null&&(!Number.isInteger(v)||v<0||v>1000000)))throw new Error('Data jumlah CKG tidak valid.');if(n[0]!==null&&n[1]!==null&&n[1]>n[0])throw new Error('Peserta melebihi sasaran.');if(n[1]!==null&&n[2]!==null&&n[2]>n[1])throw new Error('Tindak lanjut melebihi peserta.');return n}
 function imageMime(bytes,type){const u=new Uint8Array(bytes);if(type==='image/jpeg')return u[0]===255&&u[1]===216&&u[2]===255;if(type==='image/png')return u[0]===137&&u[1]===80&&u[2]===78&&u[3]===71;if(type==='image/webp')return String.fromCharCode(...u.slice(0,4))==='RIFF'&&String.fromCharCode(...u.slice(8,12))==='WEBP';return false}
+
+const complaintKinds={public:new Set(['Sikap atau komunikasi petugas','Antrean dan waktu tunggu','Pelayanan dokter dan pemeriksaan umum','Pelayanan ibu, anak, dan imunisasi','Pelayanan gigi dan mulut','Pelayanan JKN/KIS','Obat dan farmasi','Pemeriksaan laboratorium','Kegiatan CKG atau Posyandu','Kebersihan, toilet, ruang tunggu, atau fasilitas','Biaya pelayanan atau dugaan pungutan','Akses bagi lansia atau penyandang disabilitas','Saran perbaikan pelayanan','Lainnya']),staff:new Set(['Pembagian tugas dan beban kerja','Jadwal kerja dan penugasan','Fasilitas dan alat kerja','Keselamatan kerja (K3)','Komunikasi atau konflik antarpegawai','Perilaku rekan kerja','Komunikasi atau kebijakan pimpinan','Dugaan perundungan atau pelecehan','Administrasi dan hak kepegawaian','Pengelolaan program dan kegiatan','Dugaan pelanggaran atau penyalahgunaan wewenang','Saran perbaikan internal','Lainnya'])};
+function validateComplaint(x,kind){
+ if(x.acknowledged!==true)throw Error('Persetujuan wajib diberikan.');
+ const category=validateText(x,'category',140,3),description=validateText(x,'description',4000,20);
+ if(!complaintKinds[kind].has(category))throw Error('Kategori tidak tersedia.');
+ const village=kind==='public'?validateText(x,'village',65,3):null;
+ if(kind==='public'&&!villages.has(village)&&village!=='Di luar Kecamatan Ile Bura')throw Error('Pilih desa yang sesuai.');
+ const place=kind==='public'?validateText(x,'place',150):'';
+ const incident=String(x.incident_date||'');
+ if(incident&&!/^\d{4}-\d{2}-\d{2}$/.test(incident))throw Error('Tanggal kejadian tidak valid.');
+ const anonymous=kind==='staff'||x.anonymous===true;
+ const name=kind==='public'&&!anonymous?validateText(x,'reporter_name',100,2):'';
+ const contact=kind==='public'&&!anonymous?validateText(x,'reporter_contact',30):'';
+ const sensitive=/pimpinan|pelecehan|penyalahgunaan|pungutan/i.test(category);
+ return {kind,category,description,village,place,incident,anonymous,name,contact,route:sensitive?'oversight':kind};
+}
+async function captchaVerified(x,req,env){
+ if(!env.TURNSTILE_SECRET)throw Error('Penerimaan laporan belum aktif.');
+ if(typeof x.turnstile_token!=='string'||x.turnstile_token.length<10||x.turnstile_token.length>3000)return false;
+ const fd=new FormData();fd.append('secret',env.TURNSTILE_SECRET);fd.append('response',x.turnstile_token);
+ const ip=req.headers.get('CF-Connecting-IP');if(ip)fd.append('remoteip',ip);
+ const r=await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',body:fd});
+ if(!r.ok)return false;
+ const verification=await r.json();return verification.success===true;
+}
+async function insertComplaint(env,d){
+ const ticket=(d.kind==='public'?'MSY':'PGW')+'-'+b64(crypto.getRandomValues(new Uint8Array(10))).toUpperCase();
+ const id=crypto.randomUUID();
+ await env.DB.prepare("INSERT INTO complaints(id,ticket,kind,category,village,place,incident_date,description,anonymous_requested,reporter_name,reporter_contact,routing,status) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)")
+ .bind(id,ticket,d.kind,d.category,d.village,d.place||null,d.incident||null,d.description,d.anonymous?1:0,d.name||null,d.contact||null,d.route,'diterima').run();
+ return ticket;
+}
+
 export default {async fetch(request,env){
  const origin=request.headers.get('origin');const allowed=env.ALLOWED_ORIGIN||'';
  if(origin&&origin!==allowed)return response({error:'Origin tidak diizinkan.'},403);
@@ -56,24 +91,58 @@ export default {async fetch(request,env){
   if(method==='GET'&&path==='/api/ckg'){
    const rows=await env.DB.prepare("SELECT id,title,village,event_date,target_count,checked_count,followup_count,summary,published_at FROM ckg_events WHERE state='published' ORDER BY event_date DESC LIMIT 100").all();return send({items:rows.results});
   }
+
+  if(method==='POST'&&path==='/api/complaints/public'){
+   if(!env.TURNSTILE_SECRET)return send({error:'Penerimaan pengaduan belum diaktifkan.'},503);
+   const x=await body(request,12000);
+   if(!await captchaVerified(x,request,env))return send({error:'Verifikasi keamanan gagal.'},403);
+   const data=validateComplaint(x,'public'),ticket=await insertComplaint(env,data);
+   return send({ok:true,ticket},201);
+  }
   const actor=await auth(request,env);
+
+  if(method==='POST'&&path==='/api/complaints/staff'){
+    const err=need(actor,staffRoles);if(err)return err;
+    const x=await body(request,12000),d=validateComplaint(x,'staff');
+    // Tidak menyimpan actor_id dalam pengaduan. Login/log teknis tetap bisa memungkinkan identifikasi.
+    return send({ok:true,ticket:await insertComplaint(env,d)},201);
+  }
+  if(method==='GET'&&path==='/api/complaints/inbox'){
+    const err=need(actor,['complaint_public','complaint_staff','oversight','admin']);if(err)return err;
+    const route=actor.role==='oversight'?'oversight':actor.role==='complaint_public'?'public':actor.role==='complaint_staff'?'staff':null;
+    const query="SELECT id,ticket,kind,category,village,place,incident_date,description,anonymous_requested,reporter_name,reporter_contact,routing,status,created_at FROM complaints WHERE "+(route?"routing=?":"routing IN ('public','staff')")+" ORDER BY created_at DESC LIMIT 100";
+    const rows=await (route?env.DB.prepare(query).bind(route):env.DB.prepare(query)).all();
+    return send({items:rows.results});
+  }
+  const updateComplaint=path.match(/^\/api\/complaints\/([a-f0-9-]{36})\/status$/);
+  if(method==='POST'&&updateComplaint){
+    const err=need(actor,['complaint_public','complaint_staff','oversight','admin']);if(err)return err;
+    const record=await env.DB.prepare('SELECT id,routing FROM complaints WHERE id=?').bind(updateComplaint[1]).first();
+    if(!record)return send({error:'Laporan tidak ditemukan.'},404);
+    const access=(record.routing==='oversight'&&actor.role==='oversight')||(record.routing==='public'&&['complaint_public','admin'].includes(actor.role))||(record.routing==='staff'&&['complaint_staff','admin'].includes(actor.role));
+    if(!access)return send({error:'Tidak berwenang membuka laporan.'},403);
+    const x=await body(request,2000),status=String(x.status||'');
+    if(!['diterima','ditinjau','ditindaklanjuti','selesai','ditutup'].includes(status))throw Error('Status tidak valid.');
+    await env.DB.prepare('UPDATE complaints SET status=?,updated_at=CURRENT_TIMESTAMP WHERE id=?').bind(status,record.id).run();
+    await audit(env,actor,'status','complaints',record.id);return send({ok:true,status});
+  }
   if(method==='GET'&&path==='/api/me'){const err=need(actor,roles);return err||send({id:actor.id,name:actor.display_name,role:actor.role})}
   if(method==='POST'&&path==='/api/users'){
    const err=need(actor,['admin']);if(err)return err;const x=await body(request,5000);const username=validateText(x,'username',64,3).toLowerCase(),display=validateText(x,'display_name',90,3),role=String(x.role||'writer'),password=String(x.password||'');if(!roles.includes(role)||password.length<14)throw new Error('Peran atau sandi tidak valid (minimal 14 karakter).');const salt=crypto.randomUUID(),hash=await hashPassword(password,salt),id=crypto.randomUUID();await env.DB.prepare('INSERT INTO users(id,username,display_name,role,password_salt,password_hash) VALUES(?,?,?,?,?,?)').bind(id,username,display,role,salt,hash).run();await audit(env,actor,'create','users',id);return send({id,created:true},201)
   }
-  if(method==='GET'&&path==='/api/editor/articles'){const err=need(actor,roles);if(err)return err;const q=actor.role==='writer'||actor.role==='program'?env.DB.prepare('SELECT id,title,state,updated_at FROM articles WHERE author_id=? ORDER BY updated_at DESC LIMIT 60').bind(actor.id):env.DB.prepare('SELECT id,title,state,updated_at FROM articles ORDER BY updated_at DESC LIMIT 60');return send({items:(await q.all()).results})}
+  if(method==='GET'&&path==='/api/editor/articles'){const err=need(actor,staffRoles);if(err)return err;const q=actor.role==='writer'||actor.role==='program'?env.DB.prepare('SELECT id,title,state,updated_at FROM articles WHERE author_id=? ORDER BY updated_at DESC LIMIT 60').bind(actor.id):env.DB.prepare('SELECT id,title,state,updated_at FROM articles ORDER BY updated_at DESC LIMIT 60');return send({items:(await q.all()).results})}
   if(method==='POST'&&path==='/api/editor/articles'){
-   const err=need(actor,roles);if(err)return err;const x=await body(request),title=validateText(x,'title',140,5),summary=validateText(x,'summary',350),text=validateText(x,'body',14000,25),id=crypto.randomUUID();const category=validateText(x,'category',65)||'Berita Puskesmas',village=String(x.village||'');if(village&&!villages.has(village))throw new Error('Nama desa tidak sesuai.');await env.DB.prepare('INSERT INTO articles(id,title,summary,body,category,village,event_date,author_id,state) VALUES(?,?,?,?,?,?,?,?,?)').bind(id,title,summary,text,category,village||null,x.event_date||null,actor.id,'draft').run();await audit(env,actor,'create','articles',id);return send({id,state:'draft'},201)
+   const err=need(actor,staffRoles);if(err)return err;const x=await body(request),title=validateText(x,'title',140,5),summary=validateText(x,'summary',350),text=validateText(x,'body',14000,25),id=crypto.randomUUID();const category=validateText(x,'category',65)||'Berita Puskesmas',village=String(x.village||'');if(village&&!villages.has(village))throw new Error('Nama desa tidak sesuai.');await env.DB.prepare('INSERT INTO articles(id,title,summary,body,category,village,event_date,author_id,state) VALUES(?,?,?,?,?,?,?,?,?)').bind(id,title,summary,text,category,village||null,x.event_date||null,actor.id,'draft').run();await audit(env,actor,'create','articles',id);return send({id,state:'draft'},201)
   }
   const art=path.match(/^\/api\/editor\/articles\/([a-z0-9-]+)\/(submit|publish)$/);
-  if(method==='POST'&&art){const id=art[1],op=art[2],row=await env.DB.prepare('SELECT * FROM articles WHERE id=?').bind(id).first();if(!row)return send({error:'Artikel tidak ditemukan.'},404);if(op==='submit'){const err=need(actor,roles);if(err)return err;if(row.author_id!==actor.id||row.state!=='draft')return send({error:'Tidak dapat mengirim draf ini.'},403);await env.DB.prepare("UPDATE articles SET state='review',updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(id).run()}else{const err=need(actor,['editor','admin']);if(err)return err;if(row.state!=='review')return send({error:'Artikel belum dalam review.'},409);const slug=safeSlug(row.title)+'-'+id.slice(0,8);await env.DB.prepare("UPDATE articles SET state='published',slug=?,reviewer_id=?,published_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(slug,actor.id,id).run()}await audit(env,actor,op,'articles',id);return send({id,updated:true,state:op==='submit'?'review':'published'})}
+  if(method==='POST'&&art){const id=art[1],op=art[2],row=await env.DB.prepare('SELECT * FROM articles WHERE id=?').bind(id).first();if(!row)return send({error:'Artikel tidak ditemukan.'},404);if(op==='submit'){const err=need(actor,staffRoles);if(err)return err;if(row.author_id!==actor.id||row.state!=='draft')return send({error:'Tidak dapat mengirim draf ini.'},403);await env.DB.prepare("UPDATE articles SET state='review',updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(id).run()}else{const err=need(actor,['editor','admin']);if(err)return err;if(row.state!=='review')return send({error:'Artikel belum dalam review.'},409);const slug=safeSlug(row.title)+'-'+id.slice(0,8);await env.DB.prepare("UPDATE articles SET state='published',slug=?,reviewer_id=?,published_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(slug,actor.id,id).run()}await audit(env,actor,op,'articles',id);return send({id,updated:true,state:op==='submit'?'review':'published'})}
   if(method==='POST'&&path==='/api/editor/ckg'){
-   const err=need(actor,roles);if(err)return err;const x=await body(request,12000),title=validateText(x,'title',130,5),village=validateText(x,'village',50,3),summary=validateText(x,'summary',3000),[target,checked,followup]=validateCKG(x);if(!villages.has(village))throw new Error('Nama desa tidak sesuai.');const id=crypto.randomUUID();await env.DB.prepare("INSERT INTO ckg_events(id,title,village,event_date,target_count,checked_count,followup_count,summary,created_by,state) VALUES(?,?,?,?,?,?,?,?,?,'review')").bind(id,title,village,x.event_date||null,target,checked,followup,summary,actor.id).run();await audit(env,actor,'submit','ckg',id);return send({id,state:'review'},201)
+   const err=need(actor,staffRoles);if(err)return err;const x=await body(request,12000),title=validateText(x,'title',130,5),village=validateText(x,'village',50,3),summary=validateText(x,'summary',3000),[target,checked,followup]=validateCKG(x);if(!villages.has(village))throw new Error('Nama desa tidak sesuai.');const id=crypto.randomUUID();await env.DB.prepare("INSERT INTO ckg_events(id,title,village,event_date,target_count,checked_count,followup_count,summary,created_by,state) VALUES(?,?,?,?,?,?,?,?,?,'review')").bind(id,title,village,x.event_date||null,target,checked,followup,summary,actor.id).run();await audit(env,actor,'submit','ckg',id);return send({id,state:'review'},201)
   }
   const eventPub=path.match(/^\/api\/editor\/ckg\/([a-z0-9-]+)\/publish$/);
   if(method==='POST'&&eventPub){const err=need(actor,['program','admin']);if(err)return err;const id=eventPub[1];const row=await env.DB.prepare('SELECT state FROM ckg_events WHERE id=?').bind(id).first();if(!row)return send({error:'Laporan tidak ditemukan.'},404);if(row.state!=='review')return send({error:'Laporan tidak sedang ditinjau.'},409);await env.DB.prepare("UPDATE ckg_events SET state='published',reviewed_by=?,published_at=CURRENT_TIMESTAMP WHERE id=?").bind(actor.id,id).run();await audit(env,actor,'publish','ckg',id);return send({id,state:'published'})}
   if(method==='POST'&&path==='/api/editor/media'){
-   const err=need(actor,roles);if(err)return err;if(!env.MEDIA)return send({error:'Penyimpanan foto belum dikonfigurasi.'},503);const articleId=request.headers.get('x-article-id')||'';const article=await env.DB.prepare('SELECT id,author_id,state FROM articles WHERE id=?').bind(articleId).first();if(!article||(article.author_id!==actor.id&&actor.role!=='admin')||article.state!=='draft')return send({error:'Artikel tidak ditemukan atau bukan draf Anda.'},403);
+   const err=need(actor,staffRoles);if(err)return err;if(!env.MEDIA)return send({error:'Penyimpanan foto belum dikonfigurasi.'},503);const articleId=request.headers.get('x-article-id')||'';const article=await env.DB.prepare('SELECT id,author_id,state FROM articles WHERE id=?').bind(articleId).first();if(!article||(article.author_id!==actor.id&&actor.role!=='admin')||article.state!=='draft')return send({error:'Artikel tidak ditemukan atau bukan draf Anda.'},403);
    const type=request.headers.get('content-type')||'',length=Number(request.headers.get('content-length')||0);if(!['image/jpeg','image/png','image/webp'].includes(type)||length>1.5*1024*1024)return send({error:'Gunakan JPG, PNG, atau WebP maks 1,5 MB. Kompres di browser dahulu.'},413);
    const file=await request.arrayBuffer();if(!file.byteLength||file.byteLength>1.5*1024*1024||!imageMime(file,type))return send({error:'Berkas gambar tidak valid.'},400);const id=crypto.randomUUID(),object_key='drafts/'+articleId+'/'+id;await env.MEDIA.put(object_key,file,{httpMetadata:{contentType:type}});await env.DB.prepare('INSERT INTO media(id,article_id,object_key,mime,bytes,created_by) VALUES(?,?,?,?,?,?)').bind(id,articleId,object_key,type,file.byteLength,actor.id).run();await audit(env,actor,'upload','media',id);return send({id,uploaded:true},201);
   }
