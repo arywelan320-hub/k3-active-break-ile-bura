@@ -117,3 +117,17 @@ body{background:#f6faff;color:var(--ink)}.site-header{background:#fff;box-shadow
 }
 .visual-services .photo-compact-card:hover .compact-card-action,
 .visual-services .photo-compact-card:focus-visible .compact-card-action{color:#064878;text-decoration-thickness:2px}
+
+/* Portal Ile Bura: 12 menu layanan */
+.visual-services{padding:34px 0 46px}
+.visual-services .visual-poster-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;max-width:1220px;margin-inline:auto}
+.visual-services .photo-compact-card{min-height:310px;box-shadow:0 8px 24px rgba(16,89,147,.08)}
+.visual-services .compact-card-media{height:153px;display:block;overflow:hidden;background:#e9f5fc}
+.visual-services .card-art{display:block;width:100%;height:100%}
+.visual-services .card-art svg{display:block;width:100%;height:100%;object-fit:cover}
+.visual-services .compact-service-copy{padding:15px 16px 18px}
+.visual-services .compact-service-copy strong{font-size:16px}
+.visual-services .compact-service-copy small{font-size:12px}
+.visual-services .photo-compact-card .compact-card-action{font-size:12.5px}
+@media(max-width:1100px){.visual-services .visual-poster-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:810px}}
+@media(max-width:560px){.visual-services .visual-poster-grid{grid-template-columns:1fr;max-width:430px;gap:15px}.visual-services .photo-compact-card{min-height:0}.visual-services .compact-card-media{height:175px}}
