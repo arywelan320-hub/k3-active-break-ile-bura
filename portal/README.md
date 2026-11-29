@@ -27,11 +27,11 @@ Aplikasi web responsif (PWA) sebagai fondasi **portal publik dan internal** UPTD
 ## Jalankan di Ubuntu dengan terminal
 
 ```bash
-cd portal-puskesmas-ile-bura-v1
+cd ~/Proyek/K3-Active-Break
 python3 -m http.server 8091
 ```
 
-Buka `http://localhost:8091` menggunakan Chromium atau Chrome. Bisa juga jalankan `npx serve . -l 8091` jika sudah punya paket `serve`.
+Buka `http://localhost:8091/portal/` setelah mengambil versi GitHub terbaru menggunakan Chromium atau Chrome. Bisa juga jalankan `npx serve . -l 8091` jika sudah punya paket `serve`.
 
 ## Publikasi GitHub Pages tanpa mengubah K3 Active Break
 
@@ -49,3 +49,16 @@ Untuk memasang bersama aplikasi K3 yang sudah ada, salin isi folder portal ke `p
 - Data wilayah kerja dan penduduk dari bahan Minilokakarya 2025.
 
 Tidak ada kunci API, kode akses pegawai, sandi admin, atau data pasien pada proyek ini.
+
+## Fondasi server untuk tahap berikutnya
+
+Folder `backend/` berisi `worker.mjs`, skema Cloudflare D1 (`schema.sql`), contoh konfigurasi dan panduan aktivasi. **Belum terpasang di Cloudflare**. Komponen ini memerlukan persetujuan pimpinan, akun petugas per pengguna, pemeriksaan keamanan, dan rahasia deployment.
+
+Untuk membuka kode dari laptop Ubuntu setelah publikasi GitHub:
+
+```bash
+cd ~/Proyek/K3-Active-Break
+git pull --ff-only origin main
+python3 -m http.server 8091
+# Buka http://localhost:8091/portal/
+```
