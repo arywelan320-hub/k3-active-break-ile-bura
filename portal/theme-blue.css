@@ -108,3 +108,12 @@ body{background:#f6faff;color:var(--ink)}.site-header{background:#fff;box-shadow
  .visual-services .compact-service-copy{padding:14px 16px 16px}
 }
 @media(prefers-reduced-motion:reduce){.visual-services .photo-compact-card{transition:none}}
+
+/* Tautan kartu bergaya portal instansi: tanpa panah bulat dekoratif */
+.visual-services .photo-compact-card .compact-card-action{
+ display:inline-block;width:max-content;max-width:100%;margin-top:auto;padding-top:8px;
+ color:#095e9b;font-size:13px;font-weight:750;line-height:1.5;
+ text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;
+}
+.visual-services .photo-compact-card:hover .compact-card-action,
+.visual-services .photo-compact-card:focus-visible .compact-card-action{color:#064878;text-decoration-thickness:2px}
