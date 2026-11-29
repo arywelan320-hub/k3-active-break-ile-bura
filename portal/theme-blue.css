@@ -59,3 +59,13 @@ body{background:#f6faff;color:var(--ink)}.site-header{background:#fff;box-shadow
 @media(max-width:1050px){.visual-services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.visual-service-photo{height:210px}.portal-hero .hero-inner{grid-template-columns:1fr 1.1fr}}
 @media(max-width:700px){.portal-hero .hero-inner{grid-template-columns:1fr;padding-top:30px}.portal-hero .hero-copy h1{font-size:clamp(37px,9vw,52px)}.visual-services{padding:30px 0 40px}.visual-services-grid{gap:12px}.visual-service-photo{height:155px}.visual-service-copy{padding:15px 13px}.visual-service-copy strong{font-size:16px}.visual-service-copy small{font-size:11px}}
 @media(max-width:480px){.visual-services-grid{grid-template-columns:1fr}.visual-service-photo{height:204px}.visual-service-copy strong{font-size:20px}.visual-service-copy small{font-size:13px}}
+
+/* Kartu foto asli pengguna: CKG, Layanan, JKN dan Suara Masyarakat */
+.visual-services{background:linear-gradient(180deg,#eef8ff,#fff);padding:48px 0 60px}
+.visual-services .visual-poster-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:1050px;margin:0 auto}
+.visual-services .photo-poster-card{display:block;width:100%;height:auto;background:#fff;border:1px solid #d0e8f8;border-radius:25px;overflow:hidden;box-shadow:0 16px 40px rgba(10,82,147,.12);transition:transform .2s ease,box-shadow .2s ease}
+.visual-services .photo-poster-card:hover,.visual-services .photo-poster-card:focus-visible{transform:translateY(-5px);box-shadow:0 20px 48px rgba(10,82,147,.2)}
+.visual-services .service-poster-img{display:block;width:100%;height:auto;aspect-ratio:780 / 975;object-fit:contain;transition:none}
+.visual-services .photo-poster-card:hover img{transform:none}
+@media(max-width:640px){.visual-services .visual-poster-grid{grid-template-columns:1fr;max-width:460px;gap:18px}.visual-services{padding:29px 0 40px}}
+@media(prefers-reduced-motion:reduce){.visual-services .photo-poster-card{transition:none}}

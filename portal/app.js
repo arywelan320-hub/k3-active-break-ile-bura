@@ -24,11 +24,19 @@ function home(){return `
 </div></section>
 <section class="visual-services" aria-label="Layanan utama Puskesmas"><div class="wide">
 <div class="visual-services-heading"><span class="overline">AKSES CEPAT</span><h2>Temukan layanan yang Anda butuhkan</h2><p>Empat pintu utama untuk informasi dan pelayanan masyarakat Ile Bura.</p></div>
-<div class="visual-services-grid">
-<a class="visual-service-card" href="#/layanan"><div class="visual-service-photo"><img src="assets/cards/layanan.svg" alt="" width="620" height="430" loading="lazy"></div><div class="visual-service-copy"><strong>Layanan Kesehatan</strong><small>Jenis pemeriksaan, lima klaster dan alur pelayanan.</small><span>Lihat layanan <b aria-hidden="true">→</b></span></div></a>
-<a class="visual-service-card" href="#/ckg"><div class="visual-service-photo"><img src="assets/cards/ckg.svg" alt="" width="620" height="430" loading="lazy"></div><div class="visual-service-copy"><strong>Cek Kesehatan Gratis</strong><small>Informasi CKG, jadwal dan kegiatan di desa.</small><span>Informasi CKG <b aria-hidden="true">→</b></span></div></a>
-<a class="visual-service-card" href="#/jkn"><div class="visual-service-photo"><img src="assets/cards/jkn.svg" alt="" width="620" height="430" loading="lazy"></div><div class="visual-service-copy"><strong>JKN / KIS</strong><small>Manfaat kepesertaan dan cara mendapat pelayanan.</small><span>Pelajari JKN <b aria-hidden="true">→</b></span></div></a>
-<a class="visual-service-card" href="#/suara"><div class="visual-service-photo"><img src="assets/cards/suara.svg" alt="" width="620" height="430" loading="lazy"></div><div class="visual-service-copy"><strong>Suara Masyarakat</strong><small>Saran, survei kepuasan dan pengaduan pelayanan.</small><span>Sampaikan masukan <b aria-hidden="true">→</b></span></div></a>
+<div class="visual-services-grid visual-poster-grid">
+<a class="visual-service-card photo-poster-card" href="#/layanan" aria-label="Layanan Kesehatan: Lihat informasi lima klaster dan pelayanan">
+<img class="service-poster-img" src="assets/cards/layanan-kesehatan.webp" alt="Layanan Kesehatan - Lihat informasi lima klaster dan pelayanan" width="780" height="975" loading="lazy" decoding="async">
+</a>
+<a class="visual-service-card photo-poster-card" href="#/ckg" aria-label="Cek Kesehatan Gratis: Lihat jadwal dan informasi CKG">
+<img class="service-poster-img" src="assets/cards/cek-kesehatan-gratis.webp" alt="Cek Kesehatan Gratis - Lihat jadwal dan informasi CKG" width="780" height="975" loading="lazy" decoding="async">
+</a>
+<a class="visual-service-card photo-poster-card" href="#/jkn" aria-label="JKN dan KIS: Pelajari manfaat dan alur pelayanan JKN">
+<img class="service-poster-img" src="assets/cards/jkn-kis.webp" alt="JKN dan KIS - Pelajari manfaat dan alur pelayanan JKN" width="780" height="975" loading="lazy" decoding="async">
+</a>
+<a class="visual-service-card photo-poster-card" href="#/suara" aria-label="Suara Masyarakat: Lihat survei, saran dan pengaduan">
+<img class="service-poster-img" src="assets/cards/suara-masyarakat.webp" alt="Suara Masyarakat - Lihat survei, saran dan pengaduan" width="780" height="975" loading="lazy" decoding="async">
+</a>
 </div></div></section>
 <section class="section home-access white"><div class="wide">
   ${cardsTitle('Jelajahi Puskesmas','Informasi yang Anda perlukan','Pilih satu bagian untuk melihat informasi lebih lengkap.')}
